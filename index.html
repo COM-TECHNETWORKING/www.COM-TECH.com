@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Com Tech Market | متجر الحواسب والطابعات والقطع</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- الشريط العلوي -->
+    <header>
+        <div class="logo" id="secretLogo" title="Com Tech Market">Com Tech Market</div>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="ابحث عن حاسوب مكتبي، لابتوب، رام، كابل HDMI، طابعة...">
+        </div>
+        <div class="header-actions">
+            <button class="btn-header" id="navStoreBtn" onclick="showSection('store-section')">المتجر</button>
+            <div class="dropdown">
+                <button class="btn-header" id="categoriesMenuBtn" onclick="toggleCategoriesMenu(event)">فئات ▾</button>
+                <div class="dropdown-menu" id="categoriesDropdown"></div>
+            </div>
+            <button class="btn-cart" id="navCartBtn" onclick="showSection('cart-section')">
+                🛒 <span id="cartLabel">السلة</span> (<span id="cartCount">0</span>)
+            </button>
+            <button class="btn-header" id="langToggle">English</button>
+        </div>
+    </header>
+
+    <!-- 1. قسم المتجر الرئيسي -->
+    <div id="store-section">
+        <section class="banner">
+            <h1 id="bannerTitle">قوة الأداء بين يديك</h1>
+            <p id="bannerSub">حواسب مكتبية، لابتوبات، رام، كروت غرافيك، شاشات، طابعات، وكابلات أصلية</p>
+        </section>
+
+        <div class="categories" id="categoriesBar"></div>
+
+        <main class="container">
+            <div class="products-grid" id="productsGrid"></div>
+        </main>
+
+        <!-- قسم الخدمات -->
+        <section class="services-section container">
+            <h2 id="servicesTitle">🛠️ الخدمات</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3 id="srv1Title">صيانة وتركيب القطع</h3>
+                    <p id="srv1Desc">تركيب المعالجات، الرام، كروت الغرافيك، وتنظيف وصيانة الحواسب داخل المحل.</p>
+                </div>
+                <div class="service-card">
+                    <h3 id="srv2Title">دعم الطابعات</h3>
+                    <p id="srv2Desc">إعداد وتعريف الطابعات المكتبية والمنزلية وتوفير مستلزماتها.</p>
+                </div>
+                <div class="service-card">
+                    <h3 id="srv3Title">تواصل مباشر</h3>
+                    <p id="srv3Desc">للاستفسار أو حجز موعد للمعاينة، تواصل معنا عبر الواتساب أو الهاتف أو زرنا في المحل.</p>
+                    <div class="service-actions">
+                        <a class="service-link" id="waLink" href="https://wa.me/" target="_blank" rel="noopener">واتساب</a>
+                        <a class="service-link secondary" id="telLink" href="tel:">اتصال هاتفي</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 2. قسم السلة وتأكيد الطلب -->
+    <div id="cart-section" style="display: none;" class="container page-view">
+        <h2 id="cartHeading">🛒 سلة المشتريات وتأكيد الطلب</h2>
+        <div id="cartItemsContainer"></div>
+        <div class="cart-summary">
+            <h3><span id="cartTotalLabel">المجموع الكلي</span>: <span id="cartTotal">0</span> <span class="currency-unit">دج</span></h3>
+        </div>
+
+        <form id="checkoutForm" class="checkout-form" onsubmit="confirmPurchase(event)">
+            <h3 id="checkoutHeading">معلومات الزبون والموقع لتأكيد الطلب</h3>
+            <div class="form-row">
+                <input type="text" id="custFirstName" placeholder="الاسم" required>
+                <input type="text" id="custLastName" placeholder="اللقب" required>
+            </div>
+            <input type="tel" id="custPhone" placeholder="رقم الهاتف لتأكيد الطلب" required>
+            <input type="text" id="custLocation" placeholder="الموقع / العنوان (الولاية، الحي، أو نقطة قريبة)" required>
+            <button type="submit" class="btn-confirm" id="confirmPurchaseBtn">تأكيد الشراء الآن</button>
+        </form>
+        <button class="btn-back" id="backFromCartBtn" onclick="showSection('store-section')">← العودة للمتجر</button>
+    </div>
+
+    <!-- 3. قسم لوحة تحكم المدير (مخفي ومحمِي بكود) -->
+    <div id="admin-section" style="display: none;" class="container page-view">
+        <div class="admin-header">
+            <h2>🔐 لوحة تحكم المدير</h2>
+            <button class="btn-danger" onclick="logoutAdmin()">تسجيل الخروج</button>
+        </div>
+
+        <div class="admin-tabs">
+            <button class="cat-btn active" id="tabProducts" onclick="switchAdminTab('products')">المنتجات والمخزون</button>
+            <button class="cat-btn" id="tabOrders" onclick="switchAdminTab('orders')">
+                الطلبيات (<span id="ordersCount">0</span>)
+            </button>
+        </div>
+
+        <!-- تبويب المنتجات -->
+        <div id="adminProductsTab">
+            <form id="addProductForm" class="checkout-form" onsubmit="addNewProduct(event)">
+                <h3>إضافة منتج جديد</h3>
+                <div class="form-row">
+                    <input type="text" id="newName" placeholder="اسم المنتج" required>
+                    <input type="number" id="newPrice" placeholder="السعر بالدينار الجزائري" required>
+                </div>
+                <div class="form-row">
+                    <select id="newCategory" class="category-select" required></select>
+                    <input type="number" id="newStock" placeholder="الكمية المتوفرة" min="0" required>
+                </div>
+                <textarea id="newSpecs" placeholder="المواصفات بالتفصيل" rows="2"></textarea>
+                <input type="text" id="newImage" placeholder="رابط الصورة (أو اتركه فارغاً لصورة تلقائية)">
+                <button type="submit" class="btn-confirm">إضافة المنتج للمتجر</button>
+            </form>
+
+            <h3>المنتجات الحالية في المخزون:</h3>
+            <div id="adminProductsList" class="admin-list"></div>
+        </div>
+
+        <!-- تبويب الطلبيات -->
+        <div id="adminOrdersTab" style="display: none;">
+            <h3>الطلبيات الواردة من الزبائن:</h3>
+            <div id="adminOrdersList" class="orders-grid"></div>
+        </div>
+
+        <button class="btn-back" onclick="logoutAdmin()">← العودة للمتجر (إنهاء الجلسة)</button>
+    </div>
+
+    <!-- نافذة تعديل منتج في الأدمن -->
+    <div id="editModal" class="modal" onclick="closeModal(event, 'editModal')">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModalById('editModal')">&times;</span>
+            <h3>تعديل المنتج</h3>
+            <form id="editProductForm" class="checkout-form" onsubmit="saveEditedProduct(event)" style="box-shadow:none; padding:10px 0; margin:0;">
+                <input type="hidden" id="editId">
+                <input type="text" id="editName" placeholder="اسم المنتج" required>
+                <input type="number" id="editPrice" placeholder="السعر بالدينار الجزائري" required>
+                <div class="form-row">
+                    <select id="editCategory" class="category-select" required></select>
+                    <input type="number" id="editStock" placeholder="الكمية" min="0" required>
+                </div>
+                <textarea id="editSpecs" placeholder="المواصفات" rows="3"></textarea>
+                <input type="text" id="editImage" placeholder="رابط الصورة">
+                <button type="submit" class="btn-confirm">حفظ التعديلات</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة عرض تفاصيل المنتج -->
+    <div id="specsModal" class="modal" onclick="closeModal(event, 'specsModal')">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModalById('specsModal')">&times;</span>
+            <h3 id="modalTitle"></h3>
+            <p id="modalCategory" class="product-category"></p>
+            <div id="modalSpecs" class="specs-box"></div>
+            <p id="modalPrice" class="product-price"></p>
+            <button id="modalBuyBtn" class="buy-btn">إضافة للسلة</button>
+        </div>
+    </div>
+
+    <!-- إشعار -->
+    <div id="toast"></div>
+
+    <!-- التذييل -->
+    <footer>
+        <p id="footerText">جميع الحقوق محفوظة &copy; 2026 <span>Com Tech Market</span> | تفضل بزيارتنا في المحل لمعاينة القطع والطابعات مباشرة</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
