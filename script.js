@@ -132,8 +132,8 @@ const defaultProducts = [
     }
 ];
 
-let products = JSON.parse(localStorage.getItem('comtech_products_v5')) || defaultProducts;
-let orders = JSON.parse(localStorage.getItem('comtech_orders_v5')) || [];
+let products = JSON.parse(localStorage.getItem('comtech_networking_products_v6')) || defaultProducts;
+let orders = JSON.parse(localStorage.getItem('comtech_networking_orders_v6')) || [];
 let cart = [];
 let currentCategory = 'all';
 let isArabic = true;
@@ -149,11 +149,11 @@ function getCurrencyLabel() {
 }
 
 function saveProducts() {
-    localStorage.setItem('comtech_products_v5', JSON.stringify(products));
+    localStorage.setItem('comtech_networking_products_v6', JSON.stringify(products));
 }
 
 function saveOrders() {
-    localStorage.setItem('comtech_orders_v5', JSON.stringify(orders));
+    localStorage.setItem('comtech_networking_orders_v6', JSON.stringify(orders));
 }
 
 function initCategoriesUI() {
@@ -189,8 +189,12 @@ function initCategoriesUI() {
 
     selects.forEach(select => {
         const prev = select.value;
-        select.innerHTML = CATEGORIES.map(cat => `<option value="${cat.key}">${cat.ar}</option>`).join('');
-        if (prev && CATEGORY_MAP[prev]) select.value = prev;
+        const placeholderText = isArabic ? 'الفئات' : 'Categories';
+        select.innerHTML = `<option value="" disabled ${!prev ? 'selected' : ''}>${placeholderText}</option>` +
+            CATEGORIES.map(cat => `<option value="${cat.key}">${isArabic ? cat.ar : cat.en}</option>`).join('');
+        if (prev && CATEGORY_MAP[prev]) {
+            select.value = prev;
+        }
     });
 }
 
@@ -577,6 +581,10 @@ function deleteProduct(id) {
 function addNewProduct(event) {
     event.preventDefault();
     const cat = document.getElementById('newCategory').value;
+    if (!cat) {
+        showToast(isArabic ? 'يرجى اختيار الفئة أولاً!' : 'Please select a category first!');
+        return;
+    }
     const name = document.getElementById('newName').value.trim();
     const price = Number(document.getElementById('newPrice').value);
     const stock = Math.max(0, Number(document.getElementById('newStock').value));
@@ -598,6 +606,7 @@ function addNewProduct(event) {
 
     saveProducts();
     document.getElementById('addProductForm').reset();
+    document.getElementById('newCategory').selectedIndex = 0; // إعادة اختيار "الفئات"
     renderAdminProducts();
     showToast('تمت إضافة المنتج بنجاح!');
 }
@@ -719,8 +728,8 @@ function applyLanguageUI() {
     document.getElementById('backFromCartBtn').textContent = isArabic ? '← العودة للمتجر' : '← Back to Store';
 
     document.getElementById('footerText').innerHTML = isArabic
-        ? 'جميع الحقوق محفوظة &copy; 2026 <span>Com Tech Market</span> | تفضل بزيارتنا في المحل لمعاينة القطع والطابعات مباشرة'
-        : 'All rights reserved &copy; 2026 <span>Com Tech Market</span> | Visit our shop to inspect PCs, parts, and printers in person';
+        ? 'جميع الحقوق محفوظة &copy; 2026 <span>COM-TECH NETWORKING</span> | تفضل بزيارتنا في المحل لمعاينة القطع والطابعات مباشرة'
+        : 'All rights reserved &copy; 2026 <span>COM-TECH NETWORKING</span> | Visit our shop to inspect PCs, parts, and printers in person';
 
     initCategoriesUI();
     applyFilters();

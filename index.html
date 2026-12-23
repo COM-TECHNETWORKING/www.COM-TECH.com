@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Com Tech Market | متجر الحواسب والطابعات والقطع</title>
+    <title>COM-TECH NETWORKING | متجر الحواسب والطابعات والقطع</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <!-- الشريط العلوي -->
     <header>
-        <div class="logo" id="secretLogo" title="Com Tech Market">Com Tech Market</div>
+        <div class="logo" id="secretLogo" title="COM-TECH NETWORKING">COM-TECH NETWORKING</div>
         <div class="search-box">
             <input type="text" id="searchInput" placeholder="ابحث عن حاسوب مكتبي، لابتوب، رام، كابل HDMI، طابعة...">
         </div>
@@ -108,7 +108,9 @@
                     <input type="number" id="newPrice" placeholder="السعر بالدينار الجزائري" required>
                 </div>
                 <div class="form-row">
-                    <select id="newCategory" class="category-select" required></select>
+                    <select id="newCategory" class="category-select" required>
+                        <option value="" disabled selected>الفئات</option>
+                    </select>
                     <input type="number" id="newStock" placeholder="الكمية المتوفرة" min="0" required>
                 </div>
                 <textarea id="newSpecs" placeholder="المواصفات بالتفصيل" rows="2"></textarea>
@@ -139,7 +141,9 @@
                 <input type="text" id="editName" placeholder="اسم المنتج" required>
                 <input type="number" id="editPrice" placeholder="السعر بالدينار الجزائري" required>
                 <div class="form-row">
-                    <select id="editCategory" class="category-select" required></select>
+                    <select id="editCategory" class="category-select" required>
+                        <option value="" disabled selected>الفئات</option>
+                    </select>
                     <input type="number" id="editStock" placeholder="الكمية" min="0" required>
                 </div>
                 <textarea id="editSpecs" placeholder="المواصفات" rows="3"></textarea>
@@ -166,7 +170,7 @@
 
     <!-- التذييل -->
     <footer>
-        <p id="footerText">جميع الحقوق محفوظة &copy; 2026 <span>Com Tech Market</span> | تفضل بزيارتنا في المحل لمعاينة القطع والطابعات مباشرة</p>
+        <p id="footerText">جميع الحقوق محفوظة &copy; 2026 <span>COM-TECH NETWORKING</span> | تفضل بزيارتنا في المحل لمعاينة القطع والطابعات مباشرة</p>
     </footer>
 
     <script src="script.js"></script>
